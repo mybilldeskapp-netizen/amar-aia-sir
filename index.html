@@ -2,257 +2,111 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<title>Nexus আমার এআই স্যার</title>
-<meta name="claude:search" content="Nexus আমার এআই স্যার is a Bangla learning app for West Bengal students of class 1 to 10. It has onboarding, OTP login, syllabus, an AI tutor chat with voice, monthly exams with results and subscription plans. Similar to an ed-tech study app like Byju's.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amar AI Sir | আমার AI স্যার</title>
 <meta name="theme-color" content="#1d4ed8">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyDvEenYnvbJXxTzh7V-WVXokH34dlV9ycE",
-  authDomain: "amar-ai-sir.firebaseapp.com",
-  projectId: "amar-ai-sir",
-  storageBucket: "amar-ai-sir.firebasestorage.app",
-  messagingSenderId: "181061247613",
-  appId: "1:181061247613:web:65589f1b765ca3b8464714",
-  measurementId: "G-3RXTTXET70"
-};
-if (window.firebase) {
-  window.firebaseApp = firebase.apps.length
-    ? firebase.app()
-    : firebase.initializeApp(firebaseConfig);
-  if (firebase.auth) { window.fbAuth = firebase.auth(); window.fbAuth.languageCode = 'bn'; }
-} else {
-  console.error('Firebase SDK failed to load; the app is running without Firebase.');
-}
-</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f5fb;--card:#fff;--tx:#0f172a;--mut:#64748b;--bd:#e2e8f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#162033;--tx:#f1f5f9;--mut:#94a3b8;--bd:#2a3752;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b1220;--card:#162033;--tx:#f1f5f9;--mut:#94a3b8;--bd:#2a3752;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{font-family:'Hind Siliguri','Noto Sans Bengali','Vrinda',sans-serif;background:var(--bg);color:var(--tx);font-size:17px;margin:0}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:18px}
-.mut{color:var(--mut)}
-.btn{background:#f97316;color:#fff;font-weight:700;border-radius:14px;padding:13px 18px;width:100%}
-.btn:disabled{opacity:.45}
-.btn2{background:#1d4ed8;color:#fff;font-weight:700;border-radius:14px;padding:13px 18px}
-.inp{background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:12px;width:100%;color:var(--tx)}
-.inp:focus{outline:2px solid #1d4ed8}
-#nl-badge-frame{display:none!important}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Noto Sans Bengali",system-ui,sans-serif;background:#eef4ff;color:#14213d;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;line-height:1.6}
+.card{background:#fff;border-radius:20px;padding:28px 22px;width:100%;max-width:420px;box-shadow:0 8px 30px rgba(29,78,216,.15);text-align:center}
+.logo{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;font-size:34px;font-weight:800;display:grid;place-items:center;margin:0 auto 12px}
+h1{font-size:24px;color:#1d4ed8}h2{font-size:20px;margin-bottom:14px;color:#1d4ed8}
+.sub{color:#5b6785;font-size:14px;margin-bottom:20px}
+label{display:block;text-align:left;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1.5px solid #cdd9f5;border-radius:12px;font:inherit;background:#fff;color:#14213d}
+input:focus,select:focus{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px;width:100%;font-weight:700;margin-top:16px}
+.pri{background:#1d4ed8;color:#fff}.pri:hover{background:#1e40af}button:disabled{opacity:.6;cursor:wait}
+.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8}
+.link{background:none;color:#1d4ed8;margin-top:10px;font-weight:600;padding:6px}
+.err{background:#fee2e2;color:#991b1b;border-radius:10px;padding:10px;font-size:14px;margin-top:12px;text-align:left}
+.hide{display:none!important}
+.welcome{font-size:26px;font-weight:800;color:#1d4ed8;margin:8px 0}
+.pill{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:4px 14px;border-radius:99px;font-weight:600;margin:4px 0 14px}
+.logo img{width:100%;height:100%;border-radius:inherit}
 </style>
 </head>
 <body>
-<div id="root"></div>
-<div id="rc"></div>
-<script>
-// Firebase Phone Auth (real SMS OTP)
-window.otpAuth=(function(){
-  let verifier=null;
-  function makeVerifier(){
-    if(verifier){try{verifier.clear()}catch(_){}}
-    const box=document.getElementById('rc');box.innerHTML='';
-    verifier=new firebase.auth.RecaptchaVerifier(box,{size:'invisible','expired-callback':function(){console.log('reCAPTCHA expired')}});
-    return verifier;
-  }
-  function toE164(raw){
-    let p=String(raw).replace(/[\s\-()]/g,'');
-    if(p.startsWith('+91'))return p;
-    if(p.startsWith('0091'))return '+91'+p.slice(4);
-    if(p.startsWith('91')&&p.length===12)return '+'+p;
-    if(p.startsWith('0'))p=p.slice(1);
-    return '+91'+p;
-  }
-  const MSG={
-    'auth/invalid-phone-number':'মোবাইল নম্বরটি সঠিক নয়।',
-    'auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করো।',
-    'auth/quota-exceeded':'আজকের SMS সীমা শেষ। পরে আবার চেষ্টা করো।',
-    'auth/captcha-check-failed':'reCAPTCHA যাচাই ব্যর্থ হয়েছে। পেজ রিফ্রেশ করে আবার চেষ্টা করো।',
-    'auth/unauthorized-domain':'এই ডোমেনটি Firebase-এ অনুমোদিত নয় (Authorized domains-এ যোগ করতে হবে)।',
-    'auth/operation-not-allowed':'Firebase-এ Phone সাইন-ইন চালু করা নেই।',
-    'auth/billing-not-enabled':'Firebase প্রজেক্টে billing চালু না থাকায় SMS পাঠানো যাচ্ছে না।',
-    'auth/invalid-verification-code':'OTP ভুল হয়েছে, আবার চেষ্টা করো।',
-    'auth/code-expired':'OTP-এর মেয়াদ শেষ। আবার OTP নাও।',
-    'auth/network-request-failed':'ইন্টারনেট সংযোগে সমস্যা। আবার চেষ্টা করো।'
-  };
-  function errText(e){console.log(e);const c=(e&&e.code)||'unknown';return (MSG[c]||'কিছু একটা সমস্যা হয়েছে।')+' (ত্রুটি: '+c+')'}
-  async function send(raw){
-    if(!window.fbAuth)throw {code:'auth/sdk-not-loaded'};
-    const phone=toE164(raw);
-    if(!/^\+91[6-9]\d{9}$/.test(phone))throw {code:'auth/invalid-phone-number'};
-    const v=verifier||makeVerifier();
-    try{await v.render();return await window.fbAuth.signInWithPhoneNumber(phone,v)}
-    catch(e){makeVerifier();throw e}
-  }
-  return {send,errText,signOut:function(){if(window.fbAuth)window.fbAuth.signOut().catch(function(){})}};
-})();
-</script>
-<script>
-const {useState,useEffect,useRef}=React;const html=htm.bind(React.createElement);
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const SUBJ=c=>c<=4?['বাংলা','ইংরেজি','গণিত','পরিবেশ ও বিজ্ঞান']:c<=8?['বাংলা','ইংরেজি','গণিত','বিজ্ঞান','ইতিহাস','ভূগোল']:['বাংলা','ইংরেজি','গণিত','ভৌতবিজ্ঞান (পদার্থ ও রসায়ন)','জীবনবিজ্ঞান','ইতিহাস','ভূগোল'];
-const CHD={'গণিত':{h:['সরল সমীকরণ','দ্বিঘাত সমীকরণ','সরল সুদকষা','বৃত্ত সম্পর্কিত উপপাদ্য','ত্রিকোণমিতি'],m:['ভগ্নাংশ','দশমিক','অনুপাত ও সমানুপাত','শতকরা','জ্যামিতি'],l:['সংখ্যা গণনা','যোগ','বিয়োগ','গুণ','ভাগ']},
-'বাংলা':{h:['গদ্য (সাহিত্য পাঠ)','কবিতা','ব্যাকরণ: সন্ধি','ব্যাকরণ: সমাস','নির্মিতি: প্রবন্ধ'],m:['গদ্য','পদ্য','ব্যাকরণ: কারক','ব্যাকরণ: বিভক্তি','রচনা'],l:['বর্ণপরিচয়','স্বরবর্ণ','ব্যঞ্জনবর্ণ','ছড়া','ছোট বাক্য']},
-'ইংরেজি':{h:['Prose','Poetry','Grammar: Tenses','Grammar: Voice','Writing: Paragraph'],m:['Story','Poem','Grammar: Articles','Grammar: Tenses','Letter Writing'],l:['Alphabet','Words','Colours','Numbers','Simple Sentences']},
-'ভৌতবিজ্ঞান':{h:['গ্যাসের আচরণ','তাপ','আলো','তড়িৎ প্রবাহ','পরমাণুর গঠন']},
-'জীবনবিজ্ঞান':{h:['জীবনের প্রবাহমানতা','নিয়ন্ত্রণ ও সমন্বয়','জীব ও পরিবেশ','জনন','বংশগতি']},
-'বিজ্ঞান':{m:['জীব ও পরিবেশ','পদার্থের গঠন','আলো','তাপ','খাদ্য ও পুষ্টি']},
-'ইতিহাস':{h:['ইতিহাসের ধারণা','ইউরোপে জাতীয়তাবাদ','ভারতে জাতীয়তাবাদী আন্দোলন','স্বাধীনতা সংগ্রাম','দেশভাগ'],m:['প্রাচীন ভারত','মৌর্য যুগ','গুপ্ত যুগ','মুঘল যুগ','ব্রিটিশ শাসন']},
-'ভূগোল':{h:['ভারতের ভূপ্রকৃতি','ভারতের জলবায়ু','নদনদী','মৃত্তিকা','পশ্চিমবঙ্গের ভূগোল'],m:['পৃথিবী','মানচিত্র','মহাদেশ','ভারতের ভূগোল','পশ্চিমবঙ্গ']},
-'পরিবেশ':{l:['আমার পরিবার','আমাদের চারপাশ','গাছপালা','পশুপাখি','জল ও বায়ু']}};
-const CH=(s,c)=>{const d=CHD[s.split(' ')[0]]||{};const g=c>=9?'h':c>=5?'m':'l';return d[g]||Object.values(d)[0]||['অধ্যায় ১','অধ্যায় ২','অধ্যায় ৩']};
-const Q=(q,o,a,e)=>({q,o,a,e});
-const QB={'গণিত':[Q('x + 5 = 12 হলে x = ?',['৫','৭','১৭','৬'],1,'দুই পাশ থেকে ৫ বিয়োগ করলে x = ৭।'),Q('১২ এর ২৫% = ?',['২','৩','৪','৬'],1,'১২ × ২৫/১০০ = ৩।'),Q('ত্রিভুজের তিন কোণের সমষ্টি কত?',['৯০°','১৮০°','২৭০°','৩৬০°'],1,'যেকোনো ত্রিভুজের তিন কোণের সমষ্টি ১৮০°।'),Q('sin 30° এর মান কত?',['১/২','১','√৩/২','০'],0,'sin 30° = ১/২।')],
-'বাংলা':[Q('"আমার সোনার বাংলা" এর রচয়িতা কে?',['নজরুল','রবীন্দ্রনাথ ঠাকুর','বঙ্কিমচন্দ্র','জীবনানন্দ'],1,'গানটি রবীন্দ্রনাথ ঠাকুরের লেখা।'),Q('"বিদ্যালয়" এর সন্ধিবিচ্ছেদ কী?',['বিদ্যা + আলয়','বিদ + আলয়','বিদ্যা + লয়','বিদ্য + আলয়'],0,'বিদ্যা + আলয় = বিদ্যালয় (স্বরসন্ধি)।'),Q('"পথের পাঁচালী" এর লেখক কে?',['শরৎচন্দ্র','বিভূতিভূষণ বন্দ্যোপাধ্যায়','মানিক বন্দ্যোপাধ্যায়','তারাশঙ্কর'],1,'বিভূতিভূষণ বন্দ্যোপাধ্যায় এটি লিখেছেন।'),Q('"নীলাকাশ" কোন সমাস?',['দ্বন্দ্ব','কর্মধারয়','বহুব্রীহি','তৎপুরুষ'],1,'নীল যে আকাশ = কর্মধারয় সমাস।')],
-'ইংরেজি':[Q('Choose the correct: She ___ to school daily.',['go','goes','going','gone'],1,'Third person singular takes goes.'),Q('Plural of child?',['childs','childes','children','childrens'],2,'Child এর বহুবচন children।'),Q('Opposite of hot?',['warm','cold','cool','heat'],1,'Hot এর বিপরীত cold।'),Q('Passive: Ram eats a mango.',['A mango is eaten by Ram','A mango eats Ram','Ram is eaten','A mango was eaten by Ram'],0,'Present simple passive: is/are + V3।')],
-'ভৌতবিজ্ঞান':[Q('বয়েলের সূত্রে কোনটি স্থির থাকে?',['তাপমাত্রা','চাপ','আয়তন','ভর'],0,'বয়েলের সূত্রে তাপমাত্রা ও ভর স্থির।'),Q('তড়িৎ প্রবাহের একক কী?',['ভোল্ট','অ্যাম্পিয়ার','ওহম','ওয়াট'],1,'প্রবাহের একক অ্যাম্পিয়ার।'),Q('আলোর প্রতিসরণ কোথায় ঘটে?',['এক মাধ্যমে','দুই মাধ্যমের সীমানায়','শূন্যস্থানে','আয়নায়'],1,'এক মাধ্যম থেকে অন্য মাধ্যমে গেলে আলো বেঁকে যায়।'),Q('পরমাণুর নিউক্লিয়াসে কী থাকে?',['ইলেকট্রন ও প্রোটন','প্রোটন ও নিউট্রন','শুধু ইলেকট্রন','নিউট্রন ও ইলেকট্রন'],1,'নিউক্লিয়াসে প্রোটন ও নিউট্রন থাকে।')],
-'জীবনবিজ্ঞান':[Q('মানবদেহে রক্ত পাম্প করে কোন অঙ্গ?',['ফুসফুস','হৃৎপিণ্ড','যকৃৎ','কিডনি'],1,'হৃৎপিণ্ড রক্ত সঞ্চালন করে।'),Q('DNA এর পুরো নাম কী?',['ডিঅক্সিরাইবো নিউক্লিক অ্যাসিড','ডাই নাইট্রো অ্যাসিড','ডিসঅক্সি নাইট্রিক অ্যাসিড','কোনোটিই নয়'],0,'DNA = Deoxyribonucleic Acid।'),Q('ইনসুলিন কোথা থেকে নিঃসৃত হয়?',['যকৃৎ','অগ্ন্যাশয়','থাইরয়েড','পিটুইটারি'],1,'অগ্ন্যাশয়ের বিটা কোষ ইনসুলিন তৈরি করে।'),Q('সালোকসংশ্লেষে কোন গ্যাস নির্গত হয়?',['CO₂','অক্সিজেন','নাইট্রোজেন','হাইড্রোজেন'],1,'গাছ অক্সিজেন ছাড়ে।')],
-'বিজ্ঞান':[Q('গাছ খাদ্য তৈরি করে কোন প্রক্রিয়ায়?',['শ্বসন','সালোকসংশ্লেষ','বাষ্পমোচন','পরাগযোগ'],1,'সূর্যের আলোয় গাছ খাদ্য বানায়।'),Q('জলের স্ফুটনাঙ্ক কত?',['০°C','৫০°C','১০০°C','১৫০°C'],2,'জল ১০০°C এ ফোটে।'),Q('আলো কোন দিকে চলে?',['সরলরেখায়','বৃত্তাকারে','এঁকেবেঁকে','ওপরে'],0,'আলো সরলরেখায় চলে।'),Q('হাড় মজবুত করতে কী দরকার?',['ক্যালসিয়াম','লোহা','চিনি','লবণ'],0,'ক্যালসিয়াম হাড় ও দাঁত মজবুত করে।')],
-'ইতিহাস':[Q('ভারতের স্বাধীনতা দিবস কবে?',['২৬ জানুয়ারি','১৫ আগস্ট','২ অক্টোবর','১ মে'],1,'১৯৪৭ সালের ১৫ আগস্ট।'),Q('ফরাসি বিপ্লব কত সালে শুরু?',['১৭৮৯','১৮৫৭','১৯১৭','১৮১৫'],0,'১৭৮৯ সালে।'),Q('বঙ্গভঙ্গ কত সালে হয়?',['১৯০৫','১৯১১','১৯৪৭','১৮৫৭'],0,'লর্ড কার্জন ১৯০৫ সালে বঙ্গভঙ্গ করেন।'),Q('অশোক কোন বংশের রাজা?',['গুপ্ত','মৌর্য','মুঘল','পাল'],1,'সম্রাট অশোক মৌর্য বংশের।')],
-'ভূগোল':[Q('ভারতের দীর্ঘতম নদী কোনটি?',['গঙ্গা','যমুনা','গোদাবরী','ব্রহ্মপুত্র'],0,'ভারতের মধ্যে গঙ্গা দীর্ঘতম।'),Q('পশ্চিমবঙ্গের রাজধানী কোনটি?',['কলকাতা','হাওড়া','দুর্গাপুর','শিলিগুড়ি'],0,'রাজধানী কলকাতা।'),Q('সুন্দরবন কোন ধরনের বন?',['ম্যানগ্রোভ','তৃণভূমি','মরু','পর্ণমোচী'],0,'সুন্দরবন ম্যানগ্রোভ বন, রয়েল বেঙ্গল টাইগারের আবাস।'),Q('ভারতের সর্বোচ্চ শৃঙ্গ (ভারতের ভেতরে) কোনটি?',['কাঞ্চনজঙ্ঘা','এভারেস্ট','নন্দাদেবী','K2'],0,'কাঞ্চনজঙ্ঘা ভারতের সর্বোচ্চ শৃঙ্গ।')],
-'পরিবেশ':[Q('আমরা কোন গ্যাসে শ্বাস নিই?',['অক্সিজেন','হাইড্রোজেন','ধোঁয়া','নাইট্রোজেন'],0,'শ্বাসের জন্য অক্সিজেন লাগে।'),Q('গরু কী খায়?',['ঘাস','মাছ','মাংস','কিছুই না'],0,'গরু তৃণভোজী।'),Q('বৃষ্টির জল কোথা থেকে আসে?',['মেঘ','মাটি','গাছ','পাহাড়'],0,'মেঘ থেকে বৃষ্টি হয়।'),Q('গাছ আমাদের কী দেয়?',['ফল ও অক্সিজেন','প্লাস্টিক','ধোঁয়া','কিছুই না'],0,'গাছ ফল, ছায়া ও অক্সিজেন দেয়।')]};
-const qsFor=(sub,ch,all)=>{const cu=store.get('cust',{q:[]}).q.filter(x=>x.sub===sub.split(' ')[0]);const b=[...cu,...(QB[sub.split(' ')[0]]||QB['বিজ্ঞান'])];if(all)return b;const mine=cu.filter(x=>x.ch===ch);if(mine.length)return mine.slice(0,5);const h=[...(ch||'')].reduce((a,c)=>a+c.charCodeAt(0),0)%b.length;return [0,1,2].map(i=>b[(h+i)%b.length])};
-const shortFor=ch=>['"'+ch+'" অধ্যায়ের মূল ধারণাটি নিজের ভাষায় লেখো।','"'+ch+'" থেকে একটি উদাহরণ দিয়ে বুঝিয়ে লেখো।','"'+ch+'" পড়ে তুমি কী শিখলে? ২–৩ বাক্যে লেখো।'];
-const QS=[
-{q:'২ + ৩ × ৪ = কত?',o:['২০','১৪','২৪','৯'],a:1,e:'আগে গুণ (৩×৪=১২), তারপর যোগ (২+১২=১৪)। এটাই BODMAS নিয়ম।'},
-{q:'পৃথিবীর একমাত্র প্রাকৃতিক উপগ্রহ কোনটি?',o:['মঙ্গল','চাঁদ','শুক্র','ফোবোস'],a:1,e:'চাঁদ পৃথিবীর চারদিকে ঘোরে, তাই সে পৃথিবীর উপগ্রহ।'},
-{q:'"আমার সোনার বাংলা" গানের রচয়িতা কে?',o:['নজরুল','বঙ্কিমচন্দ্র','রবীন্দ্রনাথ ঠাকুর','মধুসূদন'],a:2,e:'গানটি রবীন্দ্রনাথ ঠাকুরের লেখা।'},
-{q:'জলের রাসায়নিক সংকেত কোনটি?',o:['CO₂','NaCl','O₂','H₂O'],a:3,e:'দুটি হাইড্রোজেন ও একটি অক্সিজেন পরমাণু মিলে জল (H₂O) হয়।'},
-{q:'পশ্চিমবঙ্গের রাজধানী কোনটি?',o:['দুর্গাপুর','কলকাতা','শিলিগুড়ি','হাওড়া'],a:1,e:'পশ্চিমবঙ্গের রাজধানী কলকাতা।'}];
-const SHORT=['ভগ্নাংশ কাকে বলে? উদাহরণ দাও।','আলোকসংশ্লেষ কী?','নিজের ভাষায় অধ্যায়টির সারমর্ম লেখো।'];
-const DIST=['কলকাতা','হাওড়া','উত্তর ২৪ পরগনা','দক্ষিণ ২৪ পরগনা','হুগলি','নদিয়া','মুর্শিদাবাদ','বর্ধমান','মেদিনীপুর','দার্জিলিং','জলপাইগুড়ি','মালদা','বীরভূম','বাঁকুড়া','পুরুলিয়া','কোচবিহার'];
-const PLANS=[{id:'m',n:'মাসিক',p:149,d:'১ মাস',days:30},{id:'q',n:'ত্রৈমাসিক',p:399,d:'৩ মাস',days:90},{id:'y',n:'বার্ষিক',p:1299,d:'১ বছর',days:365,best:1}];
-const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-const LEGAL={terms:[['পেমেন্ট','৭ দিনের ফ্রি ট্রায়াল শেষে সাবস্ক্রিপশন নিলে প্রিমিয়াম খুলবে। UPI, PhonePe, Google Pay, Paytm, কার্ড ও নেট ব্যাংকিং চলবে।'],['রিফান্ড','পেমেন্টের ৭ দিনের মধ্যে কনটেন্ট ব্যবহার না করলে রিফান্ড চাওয়া যাবে। রিফান্ড ৫–৭ কর্মদিবসে ফেরত আসবে।'],['ডেটা প্রাইভেসি','তোমার তথ্য শুধু পড়াশোনার উন্নতির জন্য ব্যবহার হবে। বিস্তারিত গোপনীয়তা নীতিতে দেখো।'],['পরীক্ষার নিয়ম','মাসিক পরীক্ষা ৩০ মিনিটের। একবার শুরু করলে সময় থামবে না। অন্যের সাহায্য নেওয়া যাবে না।']],
-privacy:[['কী তথ্য নিই','নাম, শ্রেণি, স্কুল, জেলা, অভিভাবকের মোবাইল নম্বর ও পরীক্ষার ফল।'],['কেন নিই','রিপোর্ট কার্ড তৈরি, অভিভাবককে SMS ও পড়াশোনার পরামর্শ দিতে।'],['শেয়ার','তোমার তথ্য কোনো তৃতীয় পক্ষের কাছে বিক্রি করা হয় না।'],['তোমার অধিকার','যেকোনো সময় প্রোফাইল থেকে তথ্য মুছে ফেলার অনুরোধ করতে পারো।']]};
-function Logo({s=64}){return html`<div style=${{width:s,height:s,fontSize:s*.5}} class="rounded-3xl bg-gradient-to-br from-blue-600 to-blue-800 grid place-items-center text-white shadow-lg relative">🎓<span class="absolute -bottom-1 -right-1 bg-orange-500 rounded-full text-[10px] font-bold px-1.5 py-0.5">AI</span></div>`}
-function LegalList({t}){return html`<div class="space-y-3">${LEGAL[t].map(([h,b],i)=>html`<div key=${i} class="card p-4"><div class="font-bold text-blue-700 mb-1">${bn(i+1)}. ${h}</div><div class="mut leading-relaxed">${b}</div></div>`)}</div>`}
 
-function Splash({done}){useEffect(()=>{const t=setTimeout(done,1800);return()=>clearTimeout(t)},[]);
-return html`<div class="min-h-screen grid place-items-center bg-gradient-to-b from-blue-700 to-blue-900 text-white text-center p-6"><div class="flex flex-col items-center gap-4"><${Logo} s=${96}/><div class="text-3xl font-bold">Nexus আমার এআই স্যার</div><div class="opacity-80">প্রথম থেকে দশম শ্রেণি · পশ্চিমবঙ্গ</div></div></div>`}
+<div class="card" id="loading"><div class="logo"><img src="/icon.svg" alt=""></div><p class="sub" role="status">লোড হচ্ছে… Loading…</p></div>
+<div class="card hide" id="loadError">
+  <div class="logo"><img src="/icon.svg" alt=""></div>
+  <h2>পেজটি লোড হয়নি</h2>
+  <p class="sub">সংযোগ দেখে আবার চেষ্টা করো। / Check your connection and try again.</p>
+  <button class="pri" id="reload">আবার চেষ্টা / Retry</button>
+</div>
+<noscript><style>#loading{display:none}</style><div class="card">লগইন করতে JavaScript চালু করো। / Enable JavaScript to log in.</div></noscript>
 
-function Terms({done}){const [ok,setOk]=useState(false);
-return html`<div class="min-h-screen max-w-xl mx-auto flex flex-col"><div class="bg-gradient-to-br from-blue-700 to-blue-900 text-white p-6 pb-10 rounded-b-[32px]"><${Logo} s=${52}/><h1 class="text-2xl font-bold mt-3">শর্তাবলি ও গোপনীয়তা</h1><p class="opacity-80">শুরু করার আগে অনুগ্রহ করে পড়ো</p></div>
-<div class="p-4 -mt-6 flex-1 space-y-3"><${LegalList} t="terms"/><${LegalList} t="privacy"/></div>
-<div class="sticky bottom-0 p-4 card rounded-b-none space-y-3"><label class="flex gap-3 items-start"><input type="checkbox" class="mt-1.5 w-5 h-5 accent-orange-500" checked=${ok} onChange=${e=>setOk(e.target.checked)}/><span>আমি শর্তাবলি ও গোপনীয়তা নীতি পড়েছি এবং মেনে নিচ্ছি।</span></label><button class="btn" disabled=${!ok} onClick=${done}>মেনে নিয়ে এগিয়ে যাও</button></div></div>`}
+<div class="card hide" id="home">
+  <div class="logo"><img src="/icon.svg" alt=""></div>
+  <h1>Amar AI Sir</h1>
+  <p style="font-weight:600">আমার AI স্যার</p>
+  <p class="sub">পশ্চিমবঙ্গের ছাত্রছাত্রীদের জন্য<br>For West Bengal students</p>
+  <button class="pri" data-go="login">Login / লগইন</button>
+  <button class="sec" data-go="signup">Sign Up / সাইন আপ</button>
+</div>
 
-function Intro({done}){const [i,setI]=useState(0);
-const S=[['🤖','AI স্যারকে প্রশ্ন করো','বাংলায় লিখে, বলে বা ছবি তুলে প্রশ্ন পাঠাও। সহজ ভাষায় ধাপে ধাপে উত্তর পাবে।'],['📚','পুরো সিলেবাস এক জায়গায়','ভিডিও ক্লাস, বাংলা নোটস, MCQ ও প্রশ্নব্যাঙ্ক।'],['📝','মাসিক পরীক্ষা ও রিপোর্ট','পরীক্ষার পরেই ফল, র‍্যাঙ্ক ও ভুলের ব্যাখ্যা। অভিভাবকের কাছেও রিপোর্ট যাবে।']];
-return html`<div class="min-h-screen max-w-xl mx-auto flex flex-col p-6"><div class="text-right"><button class="mut font-semibold" onClick=${done}>এড়িয়ে যাও</button></div><div class="flex-1 grid place-items-center text-center"><div><div class="text-8xl mb-6">${S[i][0]}</div><h2 class="text-2xl font-bold text-blue-700 mb-2">${S[i][1]}</h2><p class="mut">${S[i][2]}</p></div></div>
-<div class="flex justify-center gap-2 mb-5">${S.map((_,k)=>html`<span key=${k} class=${'h-2 rounded-full '+(k===i?'w-8 bg-orange-500':'w-2 bg-slate-300')}></span>`)}</div>
-<button class="btn" onClick=${()=>i<2?setI(i+1):done()}>${i<2?'পরের':'শুরু করি'}</button></div>`}
+<div class="card hide" id="signup">
+  <div class="logo"><img src="/icon.svg" alt=""></div>
+  <h2>Sign Up / নতুন অ্যাকাউন্ট</h2>
+  <form id="signupForm">
+    <label for="sName">Name / নাম</label>
+    <input id="sName" type="text" autocomplete="name" maxlength="60" required>
+    <label for="sEmail">Email / ইমেইল</label>
+    <input id="sEmail" type="email" autocomplete="email" required>
+    <label for="sPass">Password / পাসওয়ার্ড (min 6)</label>
+    <input id="sPass" type="password" autocomplete="new-password" minlength="6" required>
+    <label for="sClass">Class / শ্রেণি</label>
+    <select id="sClass" required><option value="">-- বেছে নাও / Select --</option></select>
+    <div class="err hide" id="signupErr" role="alert"></div>
+    <button class="pri" type="submit" id="signupBtn">Create Account / অ্যাকাউন্ট খোলো</button>
+  </form>
+  <button class="link" data-go="login">আগে থেকেই অ্যাকাউন্ট আছে? Login</button>
+  <button class="link" data-go="home">← Home</button>
+</div>
 
-function Auth({onUser}){const users=store.get('users',{});const [step,setStep]=useState(0);const [ph,setPh]=useState('');const [otp,setOtp]=useState('');const [conf,setConf]=useState(null);const [busy,setBusy]=useState(false);const [msg,setMsg]=useState('');const [f,setF]=useState({name:'',cls:'5',school:'',guardian:'',district:DIST[0],role:'Student',tc:false,photo:''});
-const send=async()=>{setBusy(true);setMsg('OTP পাঠানো হচ্ছে...');try{const c=await otpAuth.send(ph);setConf(c);setOtp('');setStep(1);setMsg('+৯১ '+ph+' নম্বরে SMS-এ ৬ সংখ্যার OTP পাঠানো হয়েছে।')}catch(e){setMsg(otpAuth.errText(e))}finally{setBusy(false)}};
-const verify=async()=>{if(!conf)return;setBusy(true);setMsg('');try{await conf.confirm(otp);users[ph]?onUser(users[ph]):(setStep(2),setMsg(''))}catch(e){setMsg(otpAuth.errText(e))}finally{setBusy(false)}};
-const sign=()=>{const u={...f,phone:ph,trialEnd:Date.now()+7*864e5,sub:null,done:{}};users[ph]=u;store.set('users',users);onUser(u)};
-const photo=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>setF({...f,photo:r.result});r.readAsDataURL(fl)};
-const set=k=>e=>setF({...f,[k]:e.target.value});
-return html`<div class="min-h-screen max-w-md mx-auto p-6 flex flex-col justify-center gap-4"><div class="text-center"><div class="flex justify-center"><${Logo}/></div><h1 class="text-2xl font-bold mt-3">Nexus আমার এআই স্যার</h1><p class="mut">${step===2?'নতুন অ্যাকাউন্ট খোলো':'লগইন / সাইন আপ'}</p></div>
-${msg&&html`<div class="rounded-xl bg-orange-100 text-orange-900 p-3 text-sm">${msg}</div>`}
-${step===0&&html`<div class="space-y-3"><div class="flex gap-2"><span class="inp w-auto">+৯১</span><input class="inp" inputmode="numeric" maxlength="10" placeholder="মোবাইল নম্বর" value=${ph} onInput=${e=>setPh(e.target.value.replace(/\D/g,''))}/></div><button class="btn" disabled=${ph.length!==10||busy} onClick=${send}>${busy?'পাঠানো হচ্ছে...':'OTP পাঠাও'}</button></div>`}
-${step===1&&html`<div class="space-y-3"><input class="inp text-center tracking-[.5em] text-xl" inputmode="numeric" maxlength="6" placeholder="৬ সংখ্যার OTP" value=${otp} onInput=${e=>setOtp(e.target.value.replace(/\D/g,''))}/><button class="btn" disabled=${otp.length!==6||busy} onClick=${verify}>${busy?'যাচাই হচ্ছে...':'যাচাই করো'}</button><button class="w-full mut" onClick=${()=>{setStep(0);setOtp('');setConf(null);setMsg('')}}>নম্বর বদলাও / আবার OTP নাও</button></div>`}
-${step===2&&html`<div class="space-y-3"><label class="flex items-center gap-3"><span class="w-16 h-16 rounded-full bg-blue-100 grid place-items-center overflow-hidden text-2xl">${f.photo?html`<img src=${f.photo} class="w-full h-full object-cover"/>`:'📷'}</span><span class="text-blue-700 font-semibold">প্রোফাইল ছবি দাও</span><input type="file" accept="image/*" hidden onChange=${photo}/></label>
-<input class="inp" placeholder="ছাত্র/ছাত্রীর নাম" value=${f.name} onInput=${set('name')}/>
-<div class="grid grid-cols-2 gap-2"><select class="inp" value=${f.cls} onChange=${set('cls')}>${[1,2,3,4,5,6,7,8,9,10].map(c=>html`<option key=${c} value=${c}>শ্রেণি ${bn(c)}</option>`)}</select><select class="inp" value=${f.role} onChange=${set('role')}><option value="Student">ছাত্র/ছাত্রী</option><option value="Parent">অভিভাবক</option><option value="Teacher">শিক্ষক</option></select></div>
-<input class="inp" placeholder="স্কুলের নাম" value=${f.school} onInput=${set('school')}/>
-<input class="inp" inputmode="numeric" maxlength="10" placeholder="অভিভাবকের মোবাইল" value=${f.guardian} onInput=${e=>setF({...f,guardian:e.target.value.replace(/\D/g,'')})}/>
-<select class="inp" value=${f.district} onChange=${set('district')}>${DIST.map(d=>html`<option key=${d}>${d}</option>`)}</select>
-<label class="flex gap-2 items-start text-sm"><input type="checkbox" class="mt-1 accent-orange-500" checked=${f.tc} onChange=${e=>setF({...f,tc:e.target.checked})}/><span>আমি শর্তাবলি ও গোপনীয়তা নীতিতে সম্মত।</span></label>
-<button class="btn" disabled=${!(f.tc&&f.name&&f.school&&f.guardian.length===10)} onClick=${sign}>অ্যাকাউন্ট খোলো · ৭ দিন ফ্রি</button></div>`}</div>`}
+<div class="card hide" id="login">
+  <div class="logo"><img src="/icon.svg" alt=""></div>
+  <h2>Login / লগইন</h2>
+  <form id="loginForm">
+    <label for="lEmail">Email / ইমেইল</label>
+    <input id="lEmail" type="email" autocomplete="email" required>
+    <label for="lPass">Password / পাসওয়ার্ড</label>
+    <input id="lPass" type="password" autocomplete="current-password" required>
+    <div class="err hide" id="loginErr" role="alert"></div>
+    <button class="pri" type="submit" id="loginBtn">Login / লগইন করো</button>
+  </form>
+  <button class="link" data-go="signup">নতুন? Sign Up</button>
+  <button class="link" data-go="home">← Home</button>
+</div>
 
-function Quiz({qs,onDone,secs}){const [ans,setAns]=useState({});const [fin,setFin]=useState(false);const [t,setT]=useState(secs||0);
-useEffect(()=>{if(!secs||fin)return;const id=setInterval(()=>setT(x=>{if(x<=1){clearInterval(id);setFin(true);return 0}return x-1}),1000);return()=>clearInterval(id)},[fin]);
-useEffect(()=>{if(fin&&onDone)onDone(qs.filter((q,i)=>ans[i]===q.a).length)},[fin]);
-const sc=qs.filter((q,i)=>ans[i]===q.a).length;
-return html`<div class="space-y-3">${secs&&!fin&&html`<div class="card p-3 text-center font-bold text-orange-600">⏱ ${bn(Math.floor(t/60))}:${bn(String(t%60).padStart(2,'0'))}</div>`}
-${fin&&html`<div class="rounded-2xl bg-blue-700 text-white p-5 text-center"><div class="text-4xl font-bold">${bn(sc)} / ${bn(qs.length)}</div><div>${sc>=qs.length*.8?'দারুণ! 🎉':sc>=qs.length*.5?'ভালো, আরও অনুশীলন করো':'আরও চেষ্টা করো, AI স্যার সাহায্য করবে'}</div>${secs&&html`<div class="text-sm opacity-80 mt-1">র‍্যাঙ্ক: ${bn(Math.max(1,12-sc*2))} (ডেমো) · অভিভাবকের কাছে SMS পাঠানো হয়েছে (ডেমো)</div>`}</div>`}
-${qs.map((q,i)=>html`<div key=${i} class="card p-4"><div class="font-semibold mb-2">${bn(i+1)}. ${q.q}</div><div class="grid gap-2">${q.o.map((o,j)=>{const pick=ans[i]===j;const right=fin&&j===q.a;const wrong=fin&&pick&&j!==q.a;return html`<button key=${j} disabled=${fin} onClick=${()=>setAns({...ans,[i]:j})} class=${'text-left rounded-xl border-2 px-3 py-2 '+(right?'border-green-500 bg-green-100 text-green-900':wrong?'border-red-500 bg-red-100 text-red-900':pick?'border-blue-600 bg-blue-100 text-blue-900':'')} style=${{borderColor:!right&&!wrong&&!pick?'var(--bd)':''}}>${o}</button>`})}</div>${fin&&ans[i]!==q.a&&html`<div class="mt-2 text-sm rounded-lg bg-orange-100 text-orange-900 p-2">💡 ব্যাখ্যা: ${q.e}</div>`}</div>`)}
-${!fin&&html`<button class="btn" onClick=${()=>setFin(true)}>জমা দাও</button>`}</div>`}
+<div class="card hide" id="confirm">
+  <div class="logo"><img src="/icon.svg" alt=""></div>
+  <h2>ইমেইল দেখো / Check your email</h2>
+  <p class="sub">অ্যাকাউন্ট চালু করতে ইমেইলে পাঠানো লিঙ্কে ক্লিক করো। ইমেইল না পেলে স্প্যাম ফোল্ডারও দেখে নাও।<br>Follow the link in your email to confirm your account. Check your spam folder if needed.</p>
+  <button class="pri" data-go="login">Login / লগইন</button>
+</div>
 
-function Chapter({sub,ch,back}){const [tab,setTab]=useState(0);const T=['ভিডিও','নোটস','MCQ','সংক্ষিপ্ত','পরীক্ষায় যা আসে'];const k=sub.split(' ')[0];const cs=store.get('cust',{v:{},n:{}});const vid=(cs.v||{})[ch];const cn=(cs.n||{})[ch];const PAT=/গণিত/.test(k)?[['MCQ / অতিসংক্ষিপ্ত','সূত্র বসিয়ে সরাসরি মান বের করার অঙ্ক'],['সংক্ষিপ্ত','২–৩ ধাপের অঙ্ক, হিসাবের ধাপ লিখতে হয়'],['দীর্ঘ','উপপাদ্য প্রমাণ, সম্পাদ্য বা ধাপে ধাপে সমাধান']]:/বাংলা/.test(k)?[['MCQ','লেখক-কবি পরিচয়, ব্যাকরণ (সন্ধি, সমাস, কারক)'],['সংক্ষিপ্ত','পাঠের ব্যাখ্যা, শব্দার্থ, ২–৩ বাক্যে উত্তর'],['দীর্ঘ','সারমর্ম, ভাবসম্প্রসারণ, প্রবন্ধ রচনা']]:/ইংরেজি/.test(k)?[['MCQ','Grammar: tense, voice, article, preposition'],['Short','Comprehension ও গল্প/কবিতা থেকে প্রশ্ন'],['Long','Paragraph, letter, বা essay writing']]:/ইতিহাস|ভূগোল/.test(k)?[['MCQ','সাল, ব্যক্তি, স্থান ও ঘটনা মিলিয়ে নেওয়া'],['সংক্ষিপ্ত','কারণ বা ফল ২–৩ বাক্যে'],['দীর্ঘ','বিস্তারিত আলোচনা, মানচিত্র বা চিত্রসহ উত্তর']]:[['MCQ','সংজ্ঞা, একক, সূত্র ও চিহ্ন'],['সংক্ষিপ্ত','কারণ, পার্থক্য, চিত্র আঁকা ও চিহ্নিত করা'],['দীর্ঘ','ব্যাখ্যামূলক উত্তর ও সংখ্যাভিত্তিক অঙ্ক']];
-return html`<div class="space-y-3"><button class="text-blue-700 font-semibold" onClick=${back}>← ফিরে যাও</button><h2 class="text-xl font-bold">${ch}</h2><div class="flex gap-2 overflow-x-auto">${T.map((x,i)=>html`<button key=${i} onClick=${()=>setTab(i)} class=${'px-4 py-2 rounded-full font-semibold whitespace-nowrap '+(tab===i?'bg-blue-700 text-white':'card')}>${x}</button>`)}</div>
-${tab===0&&vid&&html`<div class="space-y-2"><iframe class="w-full aspect-video rounded-2xl" src=${vid.replace('watch?v=','embed/').replace('youtu.be/','www.youtube.com/embed/')} allowfullscreen></iframe><a class="text-blue-700 font-semibold" href=${vid} target="_blank" rel="noopener">ভিডিও না চললে এখানে খোলো ↗</a></div>`}${tab===0&&!vid&&html`<div class="rounded-2xl bg-slate-900 text-white aspect-video grid place-items-center text-center"><div><div class="text-5xl">▶️</div><div class="text-sm opacity-70 mt-2">ভিডিও এখনো যুক্ত হয়নি (শিক্ষকরা অ্যাডমিন থেকে যোগ করবেন)</div></div></div>`}
-${tab===1&&html`<div class="card p-4 leading-relaxed space-y-2"><b>${sub} – সংক্ষিপ্ত নোটস</b>${cn&&html`<p class="font-semibold">${cn}</p>`}<p>• "${ch}" অধ্যায়ের মূল ধারণাগুলো সহজ বাংলায় বুঝে নাও।</p><p>• প্রতিটি সূত্র বা নিয়ম নিজের হাতে একবার লিখে দেখো।</p><p>• বুঝতে অসুবিধা হলে "এআই স্যার" ট্যাবে প্রশ্ন করো।</p></div>`}
-${tab===2&&html`<${Quiz} key=${ch} qs=${qsFor(sub,ch)}/>`}
-${tab===4&&html`<div class="space-y-2"><div class="rounded-xl bg-orange-100 text-orange-900 p-3 text-sm">"${ch}" থেকে সাধারণত যে ধরনের প্রশ্ন আসে। স্কুল বা বোর্ডের কাঠামো আলাদা হতে পারে, তাই শিক্ষকের নির্দেশ ও সরকারি সিলেবাস মিলিয়ে নাও।</div>${PAT.map(([h,b],i)=>html`<div key=${i} class="card p-4"><b class="text-blue-700">${h}</b><div class="mut">${b}</div></div>`)}</div>`}${tab===3&&html`<div class="space-y-2">${shortFor(ch).map((s,i)=>html`<div key=${i} class="card p-4">${bn(i+1)}. ${s}</div>`)}</div>`}</div>`}
+<div class="card hide" id="dash">
+  <div class="logo"><img src="/icon.svg" alt=""></div>
+  <h2 class="welcome" id="welcome"></h2>
+  <div class="pill" id="clsPill"></div>
+  <p class="sub">তোমার পড়াশোনার স্মার্ট সঙ্গী<br>Your smart study companion</p>
+  <button class="sec" id="logoutBtn">Logout / লগআউট</button>
+  <div class="err hide" id="logoutErr" role="alert"></div>
+</div>
 
-function Study({user,open}){const [cls,setCls]=useState(+user.cls);const [sub,setSub]=useState(null);const [ch,setCh]=useState(null);
-if(ch)return html`<${Chapter} sub=${sub} ch=${ch} back=${()=>setCh(null)}/>`;
-return html`<div class="space-y-3"><h2 class="text-xl font-bold">📚 পড়াশোনা (WBBSE)</h2><div class="flex gap-2 overflow-x-auto pb-1">${[1,2,3,4,5,6,7,8,9,10].map(c=>html`<button key=${c} onClick=${()=>{setCls(c);setSub(null)}} class=${'px-4 py-2 rounded-full font-semibold whitespace-nowrap '+(c===cls?'bg-orange-500 text-white':'card')}>${bn(c)}</button>`)}</div>
-${!sub?html`<div class="grid grid-cols-2 gap-3">${SUBJ(cls).map(s=>html`<button key=${s} onClick=${()=>setSub(s)} class="card p-4 text-left font-bold text-blue-700 min-h-[84px]">${s}</button>`)}</div>`:html`<div class="space-y-2"><button class="text-blue-700 font-semibold" onClick=${()=>setSub(null)}>← বিষয়</button><div class="font-bold text-lg">${sub}</div>${CH(sub,cls).map(c=>html`<button key=${c} onClick=${()=>{setCh(c)}} class="card p-4 w-full text-left flex justify-between"><span>${c}</span><span class="mut">›</span></button>`)}</div>`}</div>`}
-
-function Chat({user}){const [m,setM]=useState([{r:'ai',t:'নমস্কার '+user.name+'! আমি তোমার AI স্যার। যেকোনো প্রশ্ন বাংলায় লেখো, বলো বা ছবি পাঠাও।'}]);const [v,setV]=useState('');const [voice,setVoice]=useState(true);const end=useRef();
-useEffect(()=>{end.current&&end.current.scrollIntoView({behavior:'smooth'})},[m]);
-const reply=q=>/গণিত|যোগ|বিয়োগ|গুণ|ভাগ|\d|সমীকরণ/.test(q)?'ধাপে ধাপে করি:\n১) প্রশ্নটা ভালো করে পড়ো ও যা দেওয়া আছে লেখো।\n২) কোন নিয়ম লাগবে ঠিক করো (BODMAS/সূত্র)।\n৩) এক এক ধাপে হিসাব করো।\n৪) শেষে উত্তর মিলিয়ে দেখো।':/সারাংশ|সামারি|summary/i.test(q)?'অধ্যায়ের নাম বলো, আমি ৫টি পয়েন্টে সারাংশ বানিয়ে দেব।':'ভালো প্রশ্ন! সহজ ভাষায় বলি: বিষয়টা ছোট ছোট অংশে ভাঙলে বোঝা সহজ হয়। কোন অংশটা কঠিন লাগছে বলো, আমি উদাহরণ দিয়ে বোঝাব। (ডেমো উত্তর — আসল AI সংযোগ ব্যাকএন্ডে যুক্ত হবে)';
-const speak=t=>{try{if(voice&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='bn-IN';speechSynthesis.speak(u)}}catch(e){}};
-const send=(txt,img)=>{const q=txt||v;if(!q&&!img)return;const a=img?'ছবিটা দেখলাম। প্রশ্নটা ধাপে ধাপে বুঝিয়ে দিচ্ছি: আগে কী দেওয়া আছে, কী বের করতে হবে লেখো, তারপর নিয়ম বসাও। (ডেমো উত্তর)':reply(q);setM(x=>[...x,{r:'me',t:q,img},{r:'ai',t:a}]);setV('');speak(a)};
-const mic=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('এই ব্রাউজারে ভয়েস সাপোর্ট নেই');return}const r=new SR();r.lang='bn-IN';r.onresult=e=>send(e.results[0][0].transcript);r.start()};
-const pic=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>send('ছবি থেকে প্রশ্ন',rd.result);rd.readAsDataURL(fl)};
-return html`<div class="flex flex-col" style=${{height:'calc(100vh - 160px)'}}><div class="flex justify-between items-center mb-2"><h2 class="text-xl font-bold">🤖 এআই স্যার</h2><button class="card px-3 py-1 text-sm" onClick=${()=>setVoice(!voice)}>${voice?'🔊 ভয়েস চালু':'🔇 ভয়েস বন্ধ'}</button></div>
-<div class="flex-1 overflow-y-auto space-y-2 pr-1">${m.map((x,i)=>html`<div key=${i} class=${'max-w-[85%] p-3 rounded-2xl whitespace-pre-line '+(x.r==='me'?'ml-auto bg-blue-700 text-white':'card')}>${x.img&&html`<img src=${x.img} class="rounded-lg mb-1 max-h-40"/>`}${x.t}</div>`)}<div ref=${end}></div></div>
-<div class="flex gap-2 mt-2"><label class="card w-12 grid place-items-center cursor-pointer">📷<input type="file" accept="image/*" hidden onChange=${pic}/></label><input class="inp" placeholder="প্রশ্ন লেখো…" value=${v} onInput=${e=>setV(e.target.value)} onKeyDown=${e=>e.key==='Enter'&&send()}/><button class="card w-12" onClick=${mic}>🎤</button><button class="btn2 px-4" onClick=${()=>send()}>পাঠাও</button></div></div>`}
-
-function Exam({user,save}){const [sub,setSub]=useState(null);const [res,setRes]=useState(null);
-if(sub)return html`<div class="space-y-3"><h2 class="text-xl font-bold">মাসিক পরীক্ষা – ${sub}</h2><p class="mut text-sm">ডেমো: ৪টি MCQ (আসলটিতে ২০টি MCQ + ৫টি সংক্ষিপ্ত, ৩০ মিনিট)</p><${Quiz} qs=${qsFor(sub,'',true)} secs=${300} onDone=${n=>{save({done:{...user.done,[sub]:n}});setRes(n)}}/>${res!==null&&html`<button class="btn" onClick=${()=>window.print()}>📄 রিপোর্ট কার্ড (PDF সেভ)</button>`}<button class="mut w-full" onClick=${()=>{setSub(null);setRes(null)}}>পরীক্ষার তালিকায় ফিরে যাও</button></div>`;
-return html`<div class="space-y-3"><h2 class="text-xl font-bold">📝 মাসিক পরীক্ষা</h2>${SUBJ(+user.cls).map(s=>html`<button key=${s} onClick=${()=>setSub(s)} class="card p-4 w-full flex justify-between items-center"><span class="font-bold">${s}</span><span class="text-sm">${user.done[s]!=null?'প্রাপ্ত: '+bn(user.done[s])+'/৪':'পরীক্ষা দাও ›'}</span></button>`)}</div>`}
-
-function Profile({user,save,logout}){const [pg,setPg]=useState('');const [plan,setPlan]=useState('y');const [pay,setPay]=useState('UPI');
-const left=Math.max(0,Math.ceil(((user.sub?user.sub.end:user.trialEnd)-Date.now())/864e5));
-const buy=()=>{const p=PLANS.find(x=>x.id===plan);save({sub:{plan:p.n,end:Date.now()+p.days*864e5}});setPg('')};
-if(pg==='terms'||pg==='privacy')return html`<div class="space-y-3"><button class="text-blue-700 font-semibold" onClick=${()=>setPg('')}>← ফিরে যাও</button><h2 class="text-xl font-bold">${pg==='terms'?'শর্তাবলি':'গোপনীয়তা নীতি'}</h2><${LegalList} t=${pg}/></div>`;
-if(pg==='plans')return html`<div class="space-y-3"><button class="text-blue-700 font-semibold" onClick=${()=>setPg('')}>← ফিরে যাও</button><h2 class="text-xl font-bold">প্ল্যান বেছে নাও</h2>${PLANS.map(p=>html`<button key=${p.id} onClick=${()=>setPlan(p.id)} class=${'card p-4 w-full text-left flex justify-between items-center border-2 '+(plan===p.id?'!border-orange-500':'')}><span><b>${p.n}</b> ${p.best&&html`<span class="bg-orange-500 text-white text-xs rounded-full px-2 py-0.5 ml-1">সেরা মূল্য</span>`}<br/><span class="mut text-sm">${p.d}</span></span><b class="text-xl text-blue-700">₹${bn(p.p)}</b></button>`)}
-<select class="inp" value=${pay} onChange=${e=>setPay(e.target.value)}>${['UPI','PhonePe','Google Pay','Paytm','ডেবিট/ক্রেডিট কার্ড','নেট ব্যাংকিং'].map(x=>html`<option key=${x}>${x}</option>`)}</select><button class="btn" onClick=${buy}>${pay} দিয়ে পেমেন্ট করো (ডেমো)</button></div>`;
-return html`<div class="space-y-3"><div class="card p-5 text-center"><div class="w-20 h-20 rounded-full bg-blue-100 mx-auto grid place-items-center text-3xl overflow-hidden">${user.photo?html`<img src=${user.photo} class="w-full h-full object-cover"/>`:'🧑‍🎓'}</div><div class="font-bold text-xl mt-2">${user.name}</div><div class="mut">শ্রেণি ${bn(user.cls)} · ${user.school} · ${user.district}</div></div>
-<div class="card p-4"><div class="font-bold">আমার সাবস্ক্রিপশন</div><div class="mut">${user.sub&&user.sub.end>Date.now()?user.sub.plan+' প্ল্যান · প্রিমিয়াম চালু':'ফ্রি ট্রায়াল'} · বাকি ${bn(left)} দিন</div><button class="btn mt-3" onClick=${()=>setPg('plans')}>${user.sub?'রিনিউ করো':'প্রিমিয়াম নাও'}</button></div>
-${[['terms','শর্তাবলি'],['privacy','গোপনীয়তা নীতি']].map(([k,l])=>html`<button key=${k} class="card p-4 w-full text-left" onClick=${()=>setPg(k)}>${l} ›</button>`)}
-<button class="card p-4 w-full text-red-600 font-bold" onClick=${logout}>লগআউট</button></div>`}
-
-function Home({user,go}){const nd=new Date();const next=new Date(nd.getFullYear(),nd.getMonth()+1,1);const days=Math.ceil((next-nd)/864e5);const pct=Math.min(100,Object.keys(user.done).length*12+18);
-return html`<div class="space-y-3"><div class="rounded-3xl bg-gradient-to-br from-blue-700 to-blue-900 text-white p-5"><div class="text-2xl font-bold">নমস্কার, ${user.name}!</div><div class="opacity-80">আজ কী শিখবে?</div><div class="mt-4 text-sm">সিলেবাস সম্পন্ন: ${bn(pct)}%</div><div class="h-3 rounded-full bg-white/25 mt-1"><div class="h-3 rounded-full bg-orange-400" style=${{width:pct+'%'}}></div></div></div>
-<div class="grid grid-cols-2 gap-3"><div class="card p-4"><div class="mut text-sm">আজকের ক্লাস</div><b>${SUBJ(+user.cls)[2]}</b></div><div class="card p-4"><div class="mut text-sm">আজকের হোমওয়ার্ক</div><b>${SUBJ(+user.cls)[0]} – ২টি প্রশ্ন</b></div></div>
-<div class="card p-4 flex justify-between items-center"><span>⏳ পরবর্তী মাসিক পরীক্ষা</span><b class="text-orange-600">${bn(days)} দিন বাকি</b></div>
-<button class="btn2 w-full" onClick=${()=>go('study')}>▶ পড়া চালিয়ে যাও</button><button class="btn" onClick=${()=>go('chat')}>🤖 এআই স্যারের সাথে চ্যাট করো</button></div>`}
-
-function Admin(){const [c,setC]=useState(store.get('cust',{q:[],v:{},n:{}}));const [sub,setSub]=useState('গণিত');const [cls,setCls]=useState(10);const [ch,setCh]=useState('');const [f,setF]=useState({q:'',o:['','','',''],a:0,e:''});const [vl,setVl]=useState('');const [nt,setNt]=useState('');const [msg,setMsg]=useState('');
-const chs=CH(sub,cls);const cv=chs.includes(ch)?ch:chs[0];const put=n=>{setC(n);store.set('cust',n)};
-const addQ=()=>{if(!f.q||f.o.some(x=>!x)){setMsg('প্রশ্ন ও চারটি অপশন পূরণ করো');return}put({...c,q:[...c.q,{sub,ch:cv,q:f.q,o:f.o,a:+f.a,e:f.e||'শিক্ষকের ব্যাখ্যা'}]});setF({q:'',o:['','','',''],a:0,e:''});setMsg('প্রশ্ন যোগ হয়েছে ✅')};
-const addM=()=>{put({...c,v:vl?{...c.v,[cv]:vl}:c.v,n:nt?{...c.n,[cv]:nt}:c.n});setVl('');setNt('');setMsg('ভিডিও/নোটস সেভ হয়েছে ✅')};
-const studs=Object.values(store.get('users',{})).filter(u=>u.role==='Student');
-return html`<div class="space-y-3"><h2 class="text-xl font-bold">🛠 অ্যাডমিন প্যানেল (শিক্ষক)</h2>${msg&&html`<div class="rounded-xl bg-green-100 text-green-900 p-3 text-sm">${msg}</div>`}
-<div class="card p-4 space-y-2"><div class="grid grid-cols-2 gap-2"><select class="inp" value=${sub} onChange=${e=>setSub(e.target.value)}>${['বাংলা','ইংরেজি','গণিত','বিজ্ঞান','ভৌতবিজ্ঞান','জীবনবিজ্ঞান','ইতিহাস','ভূগোল','পরিবেশ'].map(s=>html`<option key=${s}>${s}</option>`)}</select><select class="inp" value=${cls} onChange=${e=>setCls(+e.target.value)}>${[1,2,3,4,5,6,7,8,9,10].map(x=>html`<option key=${x} value=${x}>শ্রেণি ${bn(x)}</option>`)}</select></div><select class="inp" value=${cv} onChange=${e=>setCh(e.target.value)}>${chs.map(x=>html`<option key=${x}>${x}</option>`)}</select></div>
-<div class="card p-4 space-y-2"><b>নতুন MCQ প্রশ্ন</b><textarea class="inp" placeholder="প্রশ্ন" value=${f.q} onInput=${e=>setF({...f,q:e.target.value})}></textarea>${f.o.map((o,i)=>html`<input key=${i} class="inp" placeholder=${'অপশন '+bn(i+1)} value=${o} onInput=${e=>setF({...f,o:f.o.map((x,j)=>j===i?e.target.value:x)})}/>`)}<select class="inp" value=${f.a} onChange=${e=>setF({...f,a:e.target.value})}>${[0,1,2,3].map(i=>html`<option key=${i} value=${i}>সঠিক উত্তর: অপশন ${bn(i+1)}</option>`)}</select><input class="inp" placeholder="ব্যাখ্যা (বাংলায়)" value=${f.e} onInput=${e=>setF({...f,e:e.target.value})}/><button class="btn" onClick=${addQ}>প্রশ্ন যোগ করো</button></div>
-<div class="card p-4 space-y-2"><b>ভিডিও লিংক ও নোটস</b><input class="inp" placeholder="YouTube লিংক" value=${vl} onInput=${e=>setVl(e.target.value)}/><textarea class="inp" placeholder="বাংলা নোটস" value=${nt} onInput=${e=>setNt(e.target.value)}></textarea><button class="btn2 w-full" onClick=${addM}>সেভ করো</button></div>
-<div class="card p-4"><b>যোগ করা প্রশ্ন: ${bn(c.q.length)}টি</b>${c.q.map((x,i)=>html`<div key=${i} class="flex justify-between text-sm mt-2"><span>${x.sub} · ${x.q}</span><button class="text-red-600" onClick=${()=>put({...c,q:c.q.filter((_,j)=>j!==i)})}>মুছো</button></div>`)}</div>
-<div class="card p-4"><b>শিক্ষার্থী তালিকা (${bn(studs.length)})</b>${studs.map(u=>html`<div key=${u.phone} class="text-sm mt-1">${u.name} · শ্রেণি ${bn(u.cls)} · ${u.school}</div>`)}</div></div>`}
-function Main({user,save,logout}){const [tab,setTab]=useState('home');
-const N=[['home','🏠','হোম'],['study','📚','পড়াশোনা'],['chat','🤖','এআই স্যার'],['exam','📝','পরীক্ষা'],['me','👤','প্রোফাইল'],...(user.role==='Teacher'?[['admin','🛠','অ্যাডমিন']]:[])];
-return html`<div class="max-w-3xl mx-auto p-4 pb-28"><div class="flex items-center gap-2 mb-3"><${Logo} s=${34}/><b class="text-blue-700">Nexus আমার এআই স্যার</b></div>
-${tab==='home'&&html`<${Home} user=${user} go=${setTab}/>`}${tab==='study'&&html`<${Study} user=${user}/>`}${tab==='chat'&&html`<${Chat} user=${user}/>`}${tab==='exam'&&html`<${Exam} user=${user} save=${save}/>`}${tab==='me'&&html`<${Profile} user=${user} save=${save} logout=${logout}/>`}${tab==='admin'&&html`<${Admin}/>`}
-<nav class="fixed bottom-0 inset-x-0 card rounded-b-none" style=${{paddingBottom:'env(safe-area-inset-bottom,0px)'}}><div class="max-w-3xl mx-auto grid" style=${{gridTemplateColumns:'repeat('+N.length+',1fr)'}}>${N.map(([k,i,l])=>html`<button key=${k} onClick=${()=>setTab(k)} class=${'py-2 text-xs font-semibold '+(tab===k?'text-orange-500':'mut')}><div class="text-xl">${i}</div>${l}</button>`)}</div></nav></div>`}
-
-function App(){const [st,setSt]=useState(store.get('seen',false)?'auth':'splash');const [user,setUser]=useState(()=>{const p=store.get('session',null);return p?store.get('users',{})[p]||null:null});
-const save=patch=>{const u={...user,...patch};const us=store.get('users',{});us[u.phone]=u;store.set('users',us);setUser(u)};
-const login=u=>{store.set('session',u.phone);setUser(u)};const logout=()=>{otpAuth.signOut();store.set('session',null);setUser(null)};
-if(user)return html`<${Main} user=${user} save=${save} logout=${logout}/>`;
-if(st==='splash')return html`<${Splash} done=${()=>setSt(store.get('terms',false)?'intro':'terms')}/>`;
-if(st==='terms')return html`<${Terms} done=${()=>{store.set('terms',true);setSt('intro')}}/>`;
-if(st==='intro')return html`<${Intro} done=${()=>{store.set('seen',true);setSt('auth')}}/>`;
-return html`<${Auth} onUser=${login}/>`}
-ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
-</script>
-<script>
-if('serviceWorker' in navigator){
-  addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
-}
+<script type="module">
+  document.getElementById("reload").addEventListener("click", () => location.reload());
+  import("/account.js").catch(() => {
+    document.getElementById("loading").classList.add("hide");
+    document.getElementById("loadError").classList.remove("hide");
+  });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 </script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+{
+  "name": "amar-ai-sir",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html manifest.json icon.svg sw.js dist/ && esbuild account.js --bundle --minify --format=esm --outfile=dist/account.js"
+  },
+  "dependencies": {
+    "@netlify/identity": "2.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
