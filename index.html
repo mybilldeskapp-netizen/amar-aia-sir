@@ -15,6 +15,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyDvEenYnvbJXxTzh7V-WVXokH34dlV9ycE",
@@ -29,6 +30,7 @@ if (window.firebase) {
   window.firebaseApp = firebase.apps.length
     ? firebase.app()
     : firebase.initializeApp(firebaseConfig);
+  if (firebase.auth) { window.fbAuth = firebase.auth(); window.fbAuth.languageCode = 'bn'; }
 } else {
   console.error('Firebase SDK failed to load; the app is running without Firebase.');
 }
@@ -50,6 +52,49 @@ body{font-family:'Hind Siliguri','Noto Sans Bengali','Vrinda',sans-serif;backgro
 </head>
 <body>
 <div id="root"></div>
+<div id="rc"></div>
+<script>
+// Firebase Phone Auth (real SMS OTP)
+window.otpAuth=(function(){
+  let verifier=null;
+  function makeVerifier(){
+    if(verifier){try{verifier.clear()}catch(_){}}
+    const box=document.getElementById('rc');box.innerHTML='';
+    verifier=new firebase.auth.RecaptchaVerifier(box,{size:'invisible','expired-callback':function(){console.log('reCAPTCHA expired')}});
+    return verifier;
+  }
+  function toE164(raw){
+    let p=String(raw).replace(/[\s\-()]/g,'');
+    if(p.startsWith('+91'))return p;
+    if(p.startsWith('0091'))return '+91'+p.slice(4);
+    if(p.startsWith('91')&&p.length===12)return '+'+p;
+    if(p.startsWith('0'))p=p.slice(1);
+    return '+91'+p;
+  }
+  const MSG={
+    'auth/invalid-phone-number':'মোবাইল নম্বরটি সঠিক নয়।',
+    'auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করো।',
+    'auth/quota-exceeded':'আজকের SMS সীমা শেষ। পরে আবার চেষ্টা করো।',
+    'auth/captcha-check-failed':'reCAPTCHA যাচাই ব্যর্থ হয়েছে। পেজ রিফ্রেশ করে আবার চেষ্টা করো।',
+    'auth/unauthorized-domain':'এই ডোমেনটি Firebase-এ অনুমোদিত নয় (Authorized domains-এ যোগ করতে হবে)।',
+    'auth/operation-not-allowed':'Firebase-এ Phone সাইন-ইন চালু করা নেই।',
+    'auth/billing-not-enabled':'Firebase প্রজেক্টে billing চালু না থাকায় SMS পাঠানো যাচ্ছে না।',
+    'auth/invalid-verification-code':'OTP ভুল হয়েছে, আবার চেষ্টা করো।',
+    'auth/code-expired':'OTP-এর মেয়াদ শেষ। আবার OTP নাও।',
+    'auth/network-request-failed':'ইন্টারনেট সংযোগে সমস্যা। আবার চেষ্টা করো।'
+  };
+  function errText(e){console.log(e);const c=(e&&e.code)||'unknown';return (MSG[c]||'কিছু একটা সমস্যা হয়েছে।')+' (ত্রুটি: '+c+')'}
+  async function send(raw){
+    if(!window.fbAuth)throw {code:'auth/sdk-not-loaded'};
+    const phone=toE164(raw);
+    if(!/^\+91[6-9]\d{9}$/.test(phone))throw {code:'auth/invalid-phone-number'};
+    const v=verifier||makeVerifier();
+    try{await v.render();return await window.fbAuth.signInWithPhoneNumber(phone,v)}
+    catch(e){makeVerifier();throw e}
+  }
+  return {send,errText,signOut:function(){if(window.fbAuth)window.fbAuth.signOut().catch(function(){})}};
+})();
+</script>
 <script>
 const {useState,useEffect,useRef}=React;const html=htm.bind(React.createElement);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -105,16 +150,16 @@ return html`<div class="min-h-screen max-w-xl mx-auto flex flex-col p-6"><div cl
 <div class="flex justify-center gap-2 mb-5">${S.map((_,k)=>html`<span key=${k} class=${'h-2 rounded-full '+(k===i?'w-8 bg-orange-500':'w-2 bg-slate-300')}></span>`)}</div>
 <button class="btn" onClick=${()=>i<2?setI(i+1):done()}>${i<2?'পরের':'শুরু করি'}</button></div>`}
 
-function Auth({onUser}){const users=store.get('users',{});const [step,setStep]=useState(0);const [ph,setPh]=useState('');const [otp,setOtp]=useState('');const [code,setCode]=useState('');const [msg,setMsg]=useState('');const [f,setF]=useState({name:'',cls:'5',school:'',guardian:'',district:DIST[0],role:'Student',tc:false,photo:''});
-const send=()=>{const c=String(Math.floor(100000+Math.random()*900000));setCode(c);setStep(1);setMsg('ডেমো মোড: তোমার OTP হলো '+c+'। (আসল SMS-এর জন্য Firebase Phone Auth যুক্ত করতে হবে)')};
-const verify=()=>{if(otp!==code){setMsg('OTP ভুল হয়েছে, আবার চেষ্টা করো।');return}users[ph]?onUser(users[ph]):(setStep(2),setMsg(''))};
+function Auth({onUser}){const users=store.get('users',{});const [step,setStep]=useState(0);const [ph,setPh]=useState('');const [otp,setOtp]=useState('');const [conf,setConf]=useState(null);const [busy,setBusy]=useState(false);const [msg,setMsg]=useState('');const [f,setF]=useState({name:'',cls:'5',school:'',guardian:'',district:DIST[0],role:'Student',tc:false,photo:''});
+const send=async()=>{setBusy(true);setMsg('OTP পাঠানো হচ্ছে...');try{const c=await otpAuth.send(ph);setConf(c);setOtp('');setStep(1);setMsg('+৯১ '+ph+' নম্বরে SMS-এ ৬ সংখ্যার OTP পাঠানো হয়েছে।')}catch(e){setMsg(otpAuth.errText(e))}finally{setBusy(false)}};
+const verify=async()=>{if(!conf)return;setBusy(true);setMsg('');try{await conf.confirm(otp);users[ph]?onUser(users[ph]):(setStep(2),setMsg(''))}catch(e){setMsg(otpAuth.errText(e))}finally{setBusy(false)}};
 const sign=()=>{const u={...f,phone:ph,trialEnd:Date.now()+7*864e5,sub:null,done:{}};users[ph]=u;store.set('users',users);onUser(u)};
 const photo=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>setF({...f,photo:r.result});r.readAsDataURL(fl)};
 const set=k=>e=>setF({...f,[k]:e.target.value});
 return html`<div class="min-h-screen max-w-md mx-auto p-6 flex flex-col justify-center gap-4"><div class="text-center"><div class="flex justify-center"><${Logo}/></div><h1 class="text-2xl font-bold mt-3">Nexus আমার AI স্যার</h1><p class="mut">${step===2?'নতুন অ্যাকাউন্ট খোলো':'লগইন / সাইন আপ'}</p></div>
 ${msg&&html`<div class="rounded-xl bg-orange-100 text-orange-900 p-3 text-sm">${msg}</div>`}
-${step===0&&html`<div class="space-y-3"><div class="flex gap-2"><span class="inp w-auto">+৯১</span><input class="inp" inputmode="numeric" maxlength="10" placeholder="মোবাইল নম্বর" value=${ph} onInput=${e=>setPh(e.target.value.replace(/\D/g,''))}/></div><button class="btn" disabled=${ph.length!==10} onClick=${send}>OTP পাঠাও</button></div>`}
-${step===1&&html`<div class="space-y-3"><input class="inp text-center tracking-[.5em] text-xl" inputmode="numeric" maxlength="6" placeholder="৬ সংখ্যার OTP" value=${otp} onInput=${e=>setOtp(e.target.value.replace(/\D/g,''))}/><button class="btn" disabled=${otp.length!==6} onClick=${verify}>যাচাই করো</button><button class="w-full mut" onClick=${()=>{setStep(0);setOtp('');setMsg('')}}>নম্বর বদলাও / আবার OTP নাও</button></div>`}
+${step===0&&html`<div class="space-y-3"><div class="flex gap-2"><span class="inp w-auto">+৯১</span><input class="inp" inputmode="numeric" maxlength="10" placeholder="মোবাইল নম্বর" value=${ph} onInput=${e=>setPh(e.target.value.replace(/\D/g,''))}/></div><button class="btn" disabled=${ph.length!==10||busy} onClick=${send}>${busy?'পাঠানো হচ্ছে...':'OTP পাঠাও'}</button></div>`}
+${step===1&&html`<div class="space-y-3"><input class="inp text-center tracking-[.5em] text-xl" inputmode="numeric" maxlength="6" placeholder="৬ সংখ্যার OTP" value=${otp} onInput=${e=>setOtp(e.target.value.replace(/\D/g,''))}/><button class="btn" disabled=${otp.length!==6||busy} onClick=${verify}>${busy?'যাচাই হচ্ছে...':'যাচাই করো'}</button><button class="w-full mut" onClick=${()=>{setStep(0);setOtp('');setConf(null);setMsg('')}}>নম্বর বদলাও / আবার OTP নাও</button></div>`}
 ${step===2&&html`<div class="space-y-3"><label class="flex items-center gap-3"><span class="w-16 h-16 rounded-full bg-blue-100 grid place-items-center overflow-hidden text-2xl">${f.photo?html`<img src=${f.photo} class="w-full h-full object-cover"/>`:'📷'}</span><span class="text-blue-700 font-semibold">প্রোফাইল ছবি দাও</span><input type="file" accept="image/*" hidden onChange=${photo}/></label>
 <input class="inp" placeholder="ছাত্র/ছাত্রীর নাম" value=${f.name} onInput=${set('name')}/>
 <div class="grid grid-cols-2 gap-2"><select class="inp" value=${f.cls} onChange=${set('cls')}>${[1,2,3,4,5,6,7,8,9,10].map(c=>html`<option key=${c} value=${c}>শ্রেণি ${bn(c)}</option>`)}</select><select class="inp" value=${f.role} onChange=${set('role')}><option value="Student">ছাত্র/ছাত্রী</option><option value="Parent">অভিভাবক</option><option value="Teacher">শিক্ষক</option></select></div>
@@ -196,7 +241,7 @@ ${tab==='home'&&html`<${Home} user=${user} go=${setTab}/>`}${tab==='study'&&html
 
 function App(){const [st,setSt]=useState(store.get('seen',false)?'auth':'splash');const [user,setUser]=useState(()=>{const p=store.get('session',null);return p?store.get('users',{})[p]||null:null});
 const save=patch=>{const u={...user,...patch};const us=store.get('users',{});us[u.phone]=u;store.set('users',us);setUser(u)};
-const login=u=>{store.set('session',u.phone);setUser(u)};const logout=()=>{store.set('session',null);setUser(null)};
+const login=u=>{store.set('session',u.phone);setUser(u)};const logout=()=>{otpAuth.signOut();store.set('session',null);setUser(null)};
 if(user)return html`<${Main} user=${user} save=${save} logout=${logout}/>`;
 if(st==='splash')return html`<${Splash} done=${()=>setSt(store.get('terms',false)?'intro':'terms')}/>`;
 if(st==='terms')return html`<${Terms} done=${()=>{store.set('terms',true);setSt('intro')}}/>`;
