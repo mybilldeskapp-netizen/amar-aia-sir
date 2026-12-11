@@ -2,13 +2,12 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<title>Nexus আমার AI স্যার</title>
-<meta name="claude:search" content="Nexus আমার AI স্যার is a Bangla learning app for West Bengal students of class 1 to 10. It has onboarding, OTP login, syllabus, an AI tutor chat with voice, monthly exams with results and subscription plans. Similar to an ed-tech study app like Byju's.">
+<title>Nexus আমার এআই স্যার</title>
+<meta name="claude:search" content="Nexus আমার এআই স্যার is a Bangla learning app for West Bengal students of class 1 to 10. It has onboarding, OTP login, syllabus, an AI tutor chat with voice, monthly exams with results and subscription plans. Similar to an ed-tech study app like Byju's.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1d4ed8">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -48,6 +47,7 @@ body{font-family:'Hind Siliguri','Noto Sans Bengali','Vrinda',sans-serif;backgro
 .btn2{background:#1d4ed8;color:#fff;font-weight:700;border-radius:14px;padding:13px 18px}
 .inp{background:var(--card);border:1.5px solid var(--bd);border-radius:12px;padding:12px;width:100%;color:var(--tx)}
 .inp:focus{outline:2px solid #1d4ed8}
+#nl-badge-frame{display:none!important}
 </style>
 </head>
 <body>
@@ -137,7 +137,7 @@ function Logo({s=64}){return html`<div style=${{width:s,height:s,fontSize:s*.5}}
 function LegalList({t}){return html`<div class="space-y-3">${LEGAL[t].map(([h,b],i)=>html`<div key=${i} class="card p-4"><div class="font-bold text-blue-700 mb-1">${bn(i+1)}. ${h}</div><div class="mut leading-relaxed">${b}</div></div>`)}</div>`}
 
 function Splash({done}){useEffect(()=>{const t=setTimeout(done,1800);return()=>clearTimeout(t)},[]);
-return html`<div class="min-h-screen grid place-items-center bg-gradient-to-b from-blue-700 to-blue-900 text-white text-center p-6"><div class="flex flex-col items-center gap-4"><${Logo} s=${96}/><div class="text-3xl font-bold">Nexus আমার AI স্যার</div><div class="opacity-80">প্রথম থেকে দশম শ্রেণি · পশ্চিমবঙ্গ</div></div></div>`}
+return html`<div class="min-h-screen grid place-items-center bg-gradient-to-b from-blue-700 to-blue-900 text-white text-center p-6"><div class="flex flex-col items-center gap-4"><${Logo} s=${96}/><div class="text-3xl font-bold">Nexus আমার এআই স্যার</div><div class="opacity-80">প্রথম থেকে দশম শ্রেণি · পশ্চিমবঙ্গ</div></div></div>`}
 
 function Terms({done}){const [ok,setOk]=useState(false);
 return html`<div class="min-h-screen max-w-xl mx-auto flex flex-col"><div class="bg-gradient-to-br from-blue-700 to-blue-900 text-white p-6 pb-10 rounded-b-[32px]"><${Logo} s=${52}/><h1 class="text-2xl font-bold mt-3">শর্তাবলি ও গোপনীয়তা</h1><p class="opacity-80">শুরু করার আগে অনুগ্রহ করে পড়ো</p></div>
@@ -156,7 +156,7 @@ const verify=async()=>{if(!conf)return;setBusy(true);setMsg('');try{await conf.c
 const sign=()=>{const u={...f,phone:ph,trialEnd:Date.now()+7*864e5,sub:null,done:{}};users[ph]=u;store.set('users',users);onUser(u)};
 const photo=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>setF({...f,photo:r.result});r.readAsDataURL(fl)};
 const set=k=>e=>setF({...f,[k]:e.target.value});
-return html`<div class="min-h-screen max-w-md mx-auto p-6 flex flex-col justify-center gap-4"><div class="text-center"><div class="flex justify-center"><${Logo}/></div><h1 class="text-2xl font-bold mt-3">Nexus আমার AI স্যার</h1><p class="mut">${step===2?'নতুন অ্যাকাউন্ট খোলো':'লগইন / সাইন আপ'}</p></div>
+return html`<div class="min-h-screen max-w-md mx-auto p-6 flex flex-col justify-center gap-4"><div class="text-center"><div class="flex justify-center"><${Logo}/></div><h1 class="text-2xl font-bold mt-3">Nexus আমার এআই স্যার</h1><p class="mut">${step===2?'নতুন অ্যাকাউন্ট খোলো':'লগইন / সাইন আপ'}</p></div>
 ${msg&&html`<div class="rounded-xl bg-orange-100 text-orange-900 p-3 text-sm">${msg}</div>`}
 ${step===0&&html`<div class="space-y-3"><div class="flex gap-2"><span class="inp w-auto">+৯১</span><input class="inp" inputmode="numeric" maxlength="10" placeholder="মোবাইল নম্বর" value=${ph} onInput=${e=>setPh(e.target.value.replace(/\D/g,''))}/></div><button class="btn" disabled=${ph.length!==10||busy} onClick=${send}>${busy?'পাঠানো হচ্ছে...':'OTP পাঠাও'}</button></div>`}
 ${step===1&&html`<div class="space-y-3"><input class="inp text-center tracking-[.5em] text-xl" inputmode="numeric" maxlength="6" placeholder="৬ সংখ্যার OTP" value=${otp} onInput=${e=>setOtp(e.target.value.replace(/\D/g,''))}/><button class="btn" disabled=${otp.length!==6||busy} onClick=${verify}>${busy?'যাচাই হচ্ছে...':'যাচাই করো'}</button><button class="w-full mut" onClick=${()=>{setStep(0);setOtp('');setConf(null);setMsg('')}}>নম্বর বদলাও / আবার OTP নাও</button></div>`}
@@ -235,7 +235,7 @@ return html`<div class="space-y-3"><h2 class="text-xl font-bold">🛠 অ্য�
 <div class="card p-4"><b>শিক্ষার্থী তালিকা (${bn(studs.length)})</b>${studs.map(u=>html`<div key=${u.phone} class="text-sm mt-1">${u.name} · শ্রেণি ${bn(u.cls)} · ${u.school}</div>`)}</div></div>`}
 function Main({user,save,logout}){const [tab,setTab]=useState('home');
 const N=[['home','🏠','হোম'],['study','📚','পড়াশোনা'],['chat','🤖','এআই স্যার'],['exam','📝','পরীক্ষা'],['me','👤','প্রোফাইল'],...(user.role==='Teacher'?[['admin','🛠','অ্যাডমিন']]:[])];
-return html`<div class="max-w-3xl mx-auto p-4 pb-28"><div class="flex items-center gap-2 mb-3"><${Logo} s=${34}/><b class="text-blue-700">Nexus আমার AI স্যার</b></div>
+return html`<div class="max-w-3xl mx-auto p-4 pb-28"><div class="flex items-center gap-2 mb-3"><${Logo} s=${34}/><b class="text-blue-700">Nexus আমার এআই স্যার</b></div>
 ${tab==='home'&&html`<${Home} user=${user} go=${setTab}/>`}${tab==='study'&&html`<${Study} user=${user}/>`}${tab==='chat'&&html`<${Chat} user=${user}/>`}${tab==='exam'&&html`<${Exam} user=${user} save=${save}/>`}${tab==='me'&&html`<${Profile} user=${user} save=${save} logout=${logout}/>`}${tab==='admin'&&html`<${Admin}/>`}
 <nav class="fixed bottom-0 inset-x-0 card rounded-b-none" style=${{paddingBottom:'env(safe-area-inset-bottom,0px)'}}><div class="max-w-3xl mx-auto grid" style=${{gridTemplateColumns:'repeat('+N.length+',1fr)'}}>${N.map(([k,i,l])=>html`<button key=${k} onClick=${()=>setTab(k)} class=${'py-2 text-xs font-semibold '+(tab===k?'text-orange-500':'mut')}><div class="text-xl">${i}</div>${l}</button>`)}</div></nav></div>`}
 
@@ -247,8 +247,12 @@ if(st==='splash')return html`<${Splash} done=${()=>setSt(store.get('terms',false
 if(st==='terms')return html`<${Terms} done=${()=>{store.set('terms',true);setSt('intro')}}/>`;
 if(st==='intro')return html`<${Intro} done=${()=>{store.set('seen',true);setSt('auth')}}/>`;
 return html`<${Auth} onUser=${login}/>`}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+<script>
+if('serviceWorker' in navigator){
+  addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
 </script>
 </body>
 </html>
